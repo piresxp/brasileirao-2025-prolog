@@ -316,17 +316,6 @@ maiorgoleada(flamengo, 8, vitoria, 0).
 melhorataque(flamengo).
 melhordefesa(flamengo).
 
-melhor_goleiro_selecao(rossi, flamengo).
-melhor_zagueiro_selecao(leopereira, flamengo).
-melhor_zagueiro_selecao(fabriciobruno, cruzeiro).
-melhor_lateral_direito_selecao(paulohenrique, vasco).
-melhor_lateral_esquerdo_selecao(reinaldo, mirassol).
-melhor_volante_selecao(jorginho, flamengo).
-melhor_volante_selecao(lucasromero, cruzeiro).
-melhor_meia_selecao(arrascaeta, flamengo).
-melhor_meia_selecao(matheuspereira, cruzeiro).
-melhor_atacante_selecao(vitorroque, palmeiras).
-melhor_atacante_selecao(kaiojorge, cruzeiro).
 
 tecnico(T, X) :- tecnicos(T, L), member(X, L).
 patrocinador(T, M) :- patrocinadores(T, L), member(M, L).
