@@ -368,33 +368,6 @@ trocoutecnico(T) :- tecnico(T, X), tecnico(T, Y), X \= Y.
 tecnicoemdoistimes(X) :- tecnico(A, X), tecnico(B, X), A \= B.
 mesmopatrocinador(A, B, M) :- patrocinador(A, M), patrocinador(B, M), A \= B.
 
-melhor_elenco(Elenco) :-
-    findall(G-C, melhor_goleiro_selecao(G, C), Goleiros),
-    findall(Z-C, melhor_zagueiro_selecao(Z, C), Zagueiros),
-    findall(LD-C, melhor_lateral_direito_selecao(LD, C), LateraisDireitos),
-    findall(LE-C, melhor_lateral_esquerdo_selecao(LE, C), LateraisEsquerdos),
-    findall(V-C, melhor_volante_selecao(V, C), Volantes),
-    findall(M-C, melhor_meia_selecao(M, C), Meias),
-    findall(A-C, melhor_atacante_selecao(A, C), Atacantes),
-    append([Goleiros, Zagueiros, LateraisDireitos, LateraisEsquerdos, Volantes, Meias, Atacantes], Elenco).
-
-qual_foi_o_melhor_elenco :-
-    writeln('--- SELECAO DO BRASILEIRAO 2025 ---'),
-    writeln('Goleiro:'),
-    forall(melhor_goleiro_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Zagueiros:'),
-    forall(melhor_zagueiro_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Lateral-direito:'),
-    forall(melhor_lateral_direito_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Lateral-esquerdo:'),
-    forall(melhor_lateral_esquerdo_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Volantes:'),
-    forall(melhor_volante_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Meias:'),
-    forall(melhor_meia_selecao(J, C), format('  - ~w (~w)~n', [J, C])),
-    writeln('Atacantes:'),
-    forall(melhor_atacante_selecao(J, C), format('  - ~w (~w)~n', [J, C])).
-
 patrocinador_e_dono(Clube, Master, Presidente) :-
     master(Clube, Master),
     presidente(Clube, Presidente).
